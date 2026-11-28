@@ -1,0 +1,127 @@
+{
+  "exported_at": "2026-11-28T22:00:35.884Z",
+  "courses": [
+    {
+      "course_code": "fin-literacy",
+      "title": "Moliyaviy savodxonlik",
+      "description": "Byudjet, jamg'arma va investitsiya asoslari.",
+      "level": "Boshlang'ich"
+    },
+    {
+      "course_code": "ai-basics",
+      "title": "Sun'iy intellekt asoslari",
+      "description": "AI nima, qanday ishlaydi va kundalik hayotda qanday qo'llanadi.",
+      "level": "Boshlang'ich"
+    },
+    {
+      "course_code": "startup-basics",
+      "title": "Startap asoslari",
+      "description": "G'oyadan birinchi mijozgacha bo'lgan yo'l.",
+      "level": "O'rta"
+    },
+    {
+      "course_code": "python-basics",
+      "title": "Python asoslari",
+      "description": "Dasturlashni Python bilan noldan boshlang.",
+      "level": "Boshlang'ich"
+    }
+  ],
+  "lessons": [
+    {
+      "course_code": "fin-literacy",
+      "section_title": "1-bo'lim: Asoslar",
+      "lesson_number": 1,
+      "title": "Pul nima va u qanday ishlaydi",
+      "description": "Pulning vazifalari va qiymati.",
+      "duration_minutes": 10,
+      "video_url": "",
+      "content": "Pul ayirboshlash vositasi, qiymat o'lchovi va jamg'arish vositasi vazifasini bajaradi. Inflyatsiya pul qadrini asta kamaytiradi.",
+      "is_preview": true,
+      "has_quiz": true
+    },
+    {
+      "course_code": "fin-literacy",
+      "section_title": "1-bo'lim: Asoslar",
+      "lesson_number": 2,
+      "title": "Oylik byudjet tuzish",
+      "description": "50/30/20 qoidasi.",
+      "duration_minutes": 12,
+      "video_url": "",
+      "content": "Daromadning 50 foizi zaruriy xarajatlarga, 30 foizi xohishlarga, 20 foizi jamg'armaga ajratiladi. Xarajatlarni kuzatib boring.",
+      "is_preview": false,
+      "has_quiz": true
+    },
+    {
+      "course_code": "ai-basics",
+      "section_title": "1-bo'lim: Kirish",
+      "lesson_number": 1,
+      "title": "Sun'iy intellekt nima",
+      "description": "AI tushunchasi va turlari.",
+      "duration_minutes": 10,
+      "video_url": "",
+      "content": "Sun'iy intellekt — mashinalarning odatda inson aqli talab qiladigan vazifalarni bajarish qobiliyati. Mashinaviy o'qitish uning asosiy yo'nalishi.",
+      "is_preview": true,
+      "has_quiz": true
+    },
+    {
+      "course_code": "ai-basics",
+      "section_title": "1-bo'lim: Kirish",
+      "lesson_number": 2,
+      "title": "Til modellari va prompt",
+      "description": "Yaxshi so'rov yozish.",
+      "duration_minutes": 12,
+      "video_url": "",
+      "content": "Katta til modellari matnni oldindan aytib beradi. Aniq, kontekstli va namunali prompt yaxshi natija beradi.",
+      "is_preview": false,
+      "has_quiz": true
+    },
+    {
+      "course_code": "startup-basics",
+      "section_title": "1-bo'lim: G'oya",
+      "lesson_number": 1,
+      "title": "Muammoni topish",
+      "description": "Haqiqiy muammo — yaxshi startap boshlanishi.",
+      "duration_minutes": 10,
+      "video_url": "",
+      "content": "Startap odamlar to'laydigan muammoni hal qiladi. Kamida 10 ta potensial mijoz bilan suhbatlashing.",
+      "is_preview": true,
+      "has_quiz": true
+    },
+    {
+      "course_code": "startup-basics",
+      "section_title": "1-bo'lim: G'oya",
+      "lesson_number": 2,
+      "title": "MVP yaratish",
+      "description": "Minimal ishlaydigan mahsulot.",
+      "duration_minutes": 12,
+      "video_url": "",
+      "content": "MVP — g'oyani tekshirish uchun eng kichik mahsulot. Kamroq funksiya, tezroq fikr-mulohaza.",
+      "is_preview": false,
+      "has_quiz": true
+    },
+    {
+      "course_code": "python-basics",
+      "section_title": "1-bo'lim: Boshlash",
+      "lesson_number": 1,
+      "title": "Birinchi dastur",
+      "description": "print va o'zgaruvchilar.",
+      "duration_minutes": 10,
+      "video_url": "",
+      "content": "print('Salom') ekranga matn chiqaradi. Oʻzgaruvchi qiymatni nom bilan saqlaydi: yosh = 20.",
+      "is_preview": true,
+      "has_quiz": true
+    },
+    {
+      "course_code": "python-basics",
+      "section_title": "1-bo'lim: Boshlash",
+      "lesson_number": 2,
+      "title": "Shartlar va sikllar",
+      "description": "if, for, while.",
+      "duration_minutes": 14,
+      "video_url": "",
+      "content": "if shart bo'yicha tarmoqlanadi, for ro'yxat elementlarini aylanadi, while shart to'g'ri bo'lguncha takrorlaydi.",
+      "is_preview": false,
+      "has_quiz": true
+    }
+  ]
+}
