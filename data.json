@@ -1,0 +1,63 @@
+{
+  "users": [
+    {
+      "id": "u_359df9e547ea",
+      "name": "Admin",
+      "phone": "admin",
+      "pass": "b7496c3211ad62295c1bfb9d9afdd953:c7da4167b9f9c7c994bd83cf152125d910b9bfff291f94a03e3c0d94e6c726ec3e331373cab43a66a5adf2a4129d4b4d73e2cb3c32b2c3d56f2ff8e2b42dd6c9",
+      "role": "admin",
+      "verified": true,
+      "blocked": false,
+      "balance": 0,
+      "createdAt": 1796551850305
+    },
+    {
+      "id": "u_bbdd5c3ab52b",
+      "name": "Ali Test",
+      "phone": "998901234567",
+      "pass": "aa77be996d4684d8445bd13d61124543:4180b81a1346ed1aa473815a770047930b0f72871e50cf705e1f71037d2ddb668ae36f4679bb0e85643605c6689d0d2cb2141dd294e47616d87355aa1950096c",
+      "role": "user",
+      "verified": true,
+      "blocked": false,
+      "balance": 50000,
+      "createdAt": 1796551852008
+    }
+  ],
+  "sessions": {
+    "272ec78d04dc8ab60cbb0fb8da01bcf47e98474e4297af6793fc264c239d5a80": {
+      "uid": "u_359df9e547ea",
+      "exp": 1797156651812
+    },
+    "ba55c201cb9f2d1baa723383f60c7ccf812d6b71a00a16d7d6c8be5aa9fc3882": {
+      "uid": "u_bbdd5c3ab52b",
+      "exp": 1797156652193
+    }
+  },
+  "services": [],
+  "requests": [],
+  "payments": [
+    {
+      "id": "p_bfe2a31e99e2",
+      "userId": "u_bbdd5c3ab52b",
+      "type": "topup",
+      "amount": 50000,
+      "description": "topup",
+      "status": "pending",
+      "provider": "mock",
+      "createdAt": 1796551852205,
+      "paidAt": null
+    },
+    {
+      "id": "p_b8e639e40cf8",
+      "userId": "u_bbdd5c3ab52b",
+      "type": "topup",
+      "amount": 50000,
+      "description": "topup",
+      "status": "paid",
+      "provider": "mock",
+      "createdAt": 1796551852212,
+      "paidAt": 1796551852312
+    }
+  ],
+  "codes": {}
+}

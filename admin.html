@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALTHERA — Back office</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#030712;color:#eef2ff;margin:0;padding:16px}
+h1{font-size:22px}.card{background:#0f2040;border-radius:12px;padding:14px;margin:10px 0}
+input,select,button{font:inherit;padding:8px;border-radius:8px;border:1px solid #334;background:#0c1829;color:#eef2ff}
+button{background:#1a6ef5;border:none;cursor:pointer;font-weight:600;padding:8px 12px}button.ghost{background:#162d55}button.red{background:#b91c1c}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid #1e293b;text-align:left}
+.tabs button{margin-right:6px}.hide{display:none}.err{color:#ef4444}.muted{color:#94a3b8;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat b{font-size:24px;display:block}
+</style>
+</head>
+<body>
+<div id="login" class="card" style="max-width:360px">
+  <h3>Admin kirish</h3>
+  <input id="l-phone" placeholder="Login" style="width:100%"><br><br>
+  <input id="l-pass" type="password" placeholder="Parol" style="width:100%"><br><br>
+  <button onclick="login()">Kirish</button>
+  <p id="login-msg" class="err"></p>
+</div>
+
+<div id="panel" class="hide">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h1>ALTHERA Back office</h1>
+    <button class="ghost" onclick="logout()">Chiqish</button>
+  </div>
+  <div class="tabs">
+    <button onclick="show('dash')">Boshqaruv</button>
+    <button onclick="show('requests')">Arizalar</button>
+    <button onclick="show('services')">Xizmatlar</button>
+    <button onclick="show('users')">Foydalanuvchilar</button>
+  </div>
+
+  <div id="tab-dash" class="card"><div id="stats" class="stats"></div></div>
+
+  <div id="tab-requests" class="card hide">
+    <table><thead><tr><th>Sana</th><th>Mijoz</th><th>Telefon</th><th>Xizmat</th><th>Narx</th><th>Status</th></tr></thead><tbody id="requests"></tbody></table>
+  </div>
+
+  <div id="tab-services" class="card hide">
+    <h3>Yangi xizmat</h3>
+    <input id="s-name" placeholder="Nomi">
+    <input id="s-cat" placeholder="Kategoriya">
+    <input id="s-price" type="number" placeholder="Narx">
+    <button onclick="addService()">Qo'shish</button>
+    <table><thead><tr><th>Nomi</th><th>Kategoriya</th><th>Narx</th><th>Faol</th><th></th></tr></thead><tbody id="services"></tbody></table>
+  </div>
+
+  <div id="tab-users" class="card hide">
+    <table><thead><tr><th>Ism</th><th>Telefon</th><th>Rol</th><th>Holat</th><th>Sana</th><th></th></tr></thead><tbody id="users"></tbody></table>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let token = localStorage.getItem('althera_token') || '';
+const STATUS = { new: 'Yangi', processing: 'Jarayonda', done: 'Bajarildi', rejected: 'Rad etildi' };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+async function api(method, path, body) {
+  const r = await fetch(path, { method, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: body ? JSON.stringify(body) : undefined });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401 || r.status === 403 && data.error?.includes('Ruxsat')) { showLogin(); }
+  if (!r.ok) throw new Error(data.error || 'Xatolik');
+  return data;
+}
+function showLogin() { token = ''; localStorage.removeItem('althera_token'); $('login').classList.remove('hide'); $('panel').classList.add('hide'); }
+async function login() {
+  try {
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: $('l-phone').value, password: $('l-pass').value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    if (d.user.role !== 'admin') throw new Error('Bu sahifa faqat adminlar uchun');
+    token = d.token; localStorage.setItem('althera_token', token);
+    start();
+  } catch (e) { $('login-msg').textContent = e.message; }
+}
+async function logout() { await api('POST', '/api/logout').catch(() => {}); showLogin(); }
+function start() { $('login').classList.add('hide'); $('panel').classList.remove('hide'); show('dash'); }
+
+function show(tab) {
+  ['dash', 'requests', 'services', 'users'].forEach((t) => $('tab-' + t).classList.toggle('hide', t !== tab));
+  ({ dash: loadStats, requests: loadRequests, services: loadServices, users: loadUsers })[tab]();
+}
+async function loadStats() {
+  const s = await api('GET', '/api/admin/stats');
+  $('stats').innerHTML = [
+    ['Mijozlar', s.users], ['Xizmatlar', s.services], ['Arizalar', s.requests],
+    ['Bajarilgan', s.byStatus.done || 0], ['Jarayonda', s.byStatus.processing || 0], ['Daromad (so\'m)', s.revenue.toLocaleString('uz-UZ')],
+  ].map(([k, v]) => `<div class="stat card"><span class="muted">${k}</span><b>${v}</b></div>`).join('');
+}
+async function loadRequests() {
+  const list = await api('GET', '/api/admin/requests');
+  $('requests').innerHTML = list.map((r) => `
+    <tr><td>${new Date(r.createdAt).toLocaleString('uz-UZ')}</td><td>${esc(r.userName)}</td><td>${esc(r.userPhone)}</td>
+    <td>${esc(r.serviceName)}</td><td>${(r.price || 0).toLocaleString('uz-UZ')}</td>
+    <td><select onchange="setStatus('${r.id}',this.value)">
+      ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === r.status ? 'selected' : ''}>${v}</option>`).join('')}
+    </select></td></tr>`).join('') || '<tr><td colspan="6" class="muted">Arizalar yo\'q</td></tr>';
+}
+async function setStatus(id, status) {
+  try { await api('PUT', '/api/admin/requests/' + id, { status }); loadRequests(); }
+  catch (e) { alert(e.message); }
+}
+async function loadServices() {
+  const list = await api('GET', '/api/admin/services');
+  $('services').innerHTML = list.map((s) => `
+    <tr><td><input value="${esc(s.name)}" onchange="editService('${s.id}',{name:this.value})"></td>
+    <td><input value="${esc(s.category)}" onchange="editService('${s.id}',{category:this.value})"></td>
+    <td><input type="number" value="${s.price}" onchange="editService('${s.id}',{price:this.value})"></td>
+    <td><input type="checkbox" ${s.active ? 'checked' : ''} onchange="editService('${s.id}',{active:this.checked})"></td>
+    <td><button class="red" onclick="delService('${s.id}')">O'chirish</button></td></tr>`).join('');
+}
+async function addService() {
+  try {
+    await api('POST', '/api/admin/services', { name: $('s-name').value, category: $('s-cat').value, price: $('s-price').value });
+    $('s-name').value = ''; $('s-cat').value = ''; $('s-price').value = '';
+    loadServices();
+  } catch (e) { alert(e.message); }
+}
+async function editService(id, body) {
+  try { await api('PUT', '/api/admin/services/' + id, body); } catch (e) { alert(e.message); }
+}
+async function delService(id) {
+  if (!confirm('Xizmatni o\'chirasizmi?')) return;
+  await api('DELETE', '/api/admin/services/' + id); loadServices();
+}
+async function loadUsers() {
+  const list = await api('GET', '/api/admin/users');
+  $('users').innerHTML = list.map((u) => `
+    <tr><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${u.role}</td>
+    <td>${u.blocked ? '<span class="err">Bloklangan</span>' : 'Faol'}</td>
+    <td>${new Date(u.createdAt).toLocaleDateString('uz-UZ')}</td>
+    <td>${u.role === 'admin' ? '' : `<button class="${u.blocked ? 'ghost' : 'red'}" onclick="toggleBlock('${u.id}',${!u.blocked})">${u.blocked ? 'Blokdan chiqarish' : 'Bloklash'}</button>`}</td></tr>`).join('');
+}
+async function toggleBlock(id, blocked) {
+  try { await api('PUT', '/api/admin/users/' + id, { blocked }); loadUsers(); } catch (e) { alert(e.message); }
+}
+
+(async () => {
+  if (!token) return;
+  try { const me = await api('GET', '/api/me'); if (me.role === 'admin') start(); else showLogin(); }
+  catch { showLogin(); }
+})();
+</script>
+</body>
+</html>
